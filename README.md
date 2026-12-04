@@ -27,9 +27,52 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```
+#include <stdio.h>
+#include <string.h>
 
+#define HASH_SIZE 1
 
+void computeHash(const char *message, unsigned char *hash) {
+    unsigned char temp = 0;
+
+    for (int i = 0; message[i] != '\0'; i++) {
+        temp = temp ^ message[i];
+        temp += message[i];
+    }
+
+    *hash = temp;
+}
+
+int main() {
+    char message[100];
+    unsigned char hash;
+    unsigned char receivedHash;
+
+    printf("Enter the message: ");
+    scanf("%s", message);
+
+    computeHash(message, &hash);
+
+    printf("Computed Hash (in hex): ");
+    printf("%02x\n", hash);
+
+    printf("Enter the received hash (as hex): ");
+    scanf("%02hhx", &receivedHash);
+
+    if (hash == receivedHash) {
+        printf("Hash verification successful.\n   Message is unchanged.\n");
+    } else {
+        printf("Hash verification failed\n.   Message has been altered.\n");
+    }
+
+    return 0;
+}
+
+```
 ## Output:
+<img width="708" height="440" alt="image" src="https://github.com/user-attachments/assets/fcf20c20-fceb-4694-a6bb-8597d9683025" />
+
 
 ## Result:
 The program is executed successfully.
